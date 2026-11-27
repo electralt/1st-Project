@@ -27,23 +27,23 @@ export async function proxy(request: NextRequest) {
     // ==========================================
     // 1. POSTGRES BASELINE (Active)
     // ==========================================
-    const pool = getPool();
-    if (pool) {
-      const result = await pool.query<{ is_active: boolean }>(
-        "SELECT is_active FROM maintenance_flags WHERE id = 1"
-      );
-      if (result.rows[0]?.is_active) {
-        return NextResponse.redirect(new URL("/maintenance", request.url), 307);
-      }
-    }
+    // const pool = getPool();
+    // if (pool) {
+    //   const result = await pool.query<{ is_active: boolean }>(
+    //     "SELECT is_active FROM maintenance_flags WHERE id = 1"
+    //   );
+    //   if (result.rows[0]?.is_active) {
+    //     return NextResponse.redirect(new URL("/maintenance", request.url), 307);
+    //   }
+    // }
 
     // ==========================================
     // 2. VERCEL KV UPGRADE (Commented out)
     // ==========================================
-    // const isKvActive = await kv.get<boolean>("is_active");
-    // if (isKvActive) {
-    //   return NextResponse.redirect(new URL("/maintenance", request.url), 307);
-    // }
+    const isKvActive = await kv.get<boolean>("is_active");
+    if (isKvActive) {
+      return NextResponse.redirect(new URL("/maintenance", request.url), 307);
+    }
 
     // ==========================================
     // 3. EDGE CONFIG UPGRADE (Commented out)
