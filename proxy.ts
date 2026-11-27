@@ -40,18 +40,18 @@ export async function proxy(request: NextRequest) {
     // ==========================================
     // 2. VERCEL KV UPGRADE (Commented out)
     // ==========================================
-    const isKvActive = await kv.get<boolean>("is_active");
-    if (isKvActive) {
-      return NextResponse.redirect(new URL("/maintenance", request.url), 307);
-    }
+    // const isKvActive = await kv.get<boolean>("is_active");
+    // if (isKvActive) {
+    //   return NextResponse.redirect(new URL("/maintenance", request.url), 307);
+    // }
 
     // ==========================================
     // 3. EDGE CONFIG UPGRADE (Commented out)
     // ==========================================
-    // const isEdgeConfigActive = await get<boolean>("is_active");
-    // if (isEdgeConfigActive) {
-    //   return NextResponse.redirect(new URL("/maintenance", request.url), 307);
-    // }
+    const isEdgeConfigActive = await get<boolean>("is_active");
+    if (isEdgeConfigActive) {
+      return NextResponse.redirect(new URL("/maintenance", request.url), 307);
+    }
 
   } catch (error) {
     console.error("Maintenance check failed:", error);
