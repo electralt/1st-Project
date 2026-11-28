@@ -44,7 +44,7 @@ export async function middleware(req: NextRequest) {
 //     return NextResponse.rewrite(url);
 //   }
   
-// }
+}
 
 // Only run middleware on the root route to avoid intercepting static assets
 export const config = {
