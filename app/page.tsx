@@ -1,11 +1,17 @@
-export default function HomePage() {
+export const dynamic = 'force-dynamic';
+
+export default async function BaselineSSRPage() {
+  // Simulate a slow standard Node.js database fetch (e.g., Postgres)
+  // This guarantees this route will fail the 50ms TTFB SLA.
+  await new Promise((resolve) => setTimeout(resolve, 250));
+
   return (
-    <main className="flex min-h-screen items-center justify-center p-6">
-      <div className="max-w-lg rounded-2xl border border-zinc-200 bg-white p-8 text-center shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-        <h1 className="text-2xl font-semibold tracking-tight">
-          Welcome to the Production App
-        </h1>
-      </div>
+    <main style={{ padding: '2rem', fontFamily: 'sans-serif' }}>
+      <h1>Standard SSR A/B Test</h1>
+      <p>
+        This page simulates a standard Node.js server fetching A/B test weights
+        from a single-region database. It is too slow for the edge.
+      </p>
     </main>
   );
 }

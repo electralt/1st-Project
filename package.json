@@ -1,5 +1,5 @@
 {
-  "name": "nextjs-maintenance-proxy",
+  "name": "edge-ab-testing-benchmark",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -10,17 +10,13 @@
   },
   "dependencies": {
     "@vercel/edge-config": "^1.5.1",
-    "@vercel/kv": "^3.0.0",
-    "@vercel/postgres": "^0.10.0",
     "next": "^16.4.6",
-    "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.11",
-    "@types/pg": "^8.23.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.4",
