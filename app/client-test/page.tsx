@@ -9,7 +9,7 @@ export default function ClientSideABTest() {
   useEffect(() => {
     // Simulate fetching A/B weights on the client side
     const determineVariant = async () => {
-      await new Promise((resolve) => setTimeout(resolve, 400));
+      await new Promise((resolve) => setTimeout(resolve, 800));
       const isVariantA = Math.random() > 0.5;
 
       if (isVariantA) {

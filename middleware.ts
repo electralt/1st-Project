@@ -6,8 +6,7 @@ import type { NextRequest } from 'next/server';
  * Edge Latency Benchmarking Formula
  * ---------------------------------
  * Terminal Command:
- * curl -o /dev/null -s -w "%{time_starttransfer} %{time_pretransfer}\n" https://your-project-url.vercel.app/ | awk '{printf "TTFB: %.0f ms\n", ($1 - $2) * 1000}'
- */
+* curl -o /dev/null -s -w "%{time_starttransfer} %{time_pretransfer}\n" https://1st-project-orpin.vercel.app/ | awk '{printf "TTFB: %.0f ms\n", ($1 - $2) * 1000}' */
 
 export async function middleware(req: NextRequest) {
   // ---------------------------------------------------------
