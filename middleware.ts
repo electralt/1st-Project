@@ -13,6 +13,7 @@ export async function middleware(req: NextRequest) {
   // PHASE 1 & 2: PASS-THROUGH
   // Let the Next.js server or client browser handle the routing
   // ---------------------------------------------------------
+  NextResponse.next()
 
   // ---------------------------------------------------------
   // PHASE 3: EDGE MIDDLEWARE A/B TESTING WITH EDGE CONFIG
