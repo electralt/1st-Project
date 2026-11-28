@@ -14,14 +14,14 @@ export async function middleware(req: NextRequest) {
   // Let the Next.js server or client browser handle the routing
   // ---------------------------------------------------------
 
-  void req;
-  return NextResponse.next();
+//   void req;
+//   return NextResponse.next();
 
   // ---------------------------------------------------------
   // PHASE 3: EDGE MIDDLEWARE A/B TESTING WITH EDGE CONFIG
   // ---------------------------------------------------------
 
-  /*
+  
   const url = req.nextUrl;
 
   try {
@@ -45,7 +45,7 @@ export async function middleware(req: NextRequest) {
     url.pathname = '/variant-a';
     return NextResponse.rewrite(url);
   }
-  */
+  
 }
 
 // Only run middleware on the root route to avoid intercepting static assets
