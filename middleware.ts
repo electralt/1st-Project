@@ -19,7 +19,6 @@ export async function middleware(req: NextRequest) {
   // PHASE 3: EDGE MIDDLEWARE A/B TESTING WITH EDGE CONFIG
   // ---------------------------------------------------------
 
-  
   const url = req.nextUrl;
 
   try {
@@ -43,6 +42,7 @@ export async function middleware(req: NextRequest) {
     url.pathname = '/variant-a';
     return NextResponse.rewrite(url);
   }
+
   
 }
 
