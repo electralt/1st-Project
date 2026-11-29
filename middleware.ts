@@ -19,7 +19,7 @@ export async function middleware(req: NextRequest) {
   // PHASE 3: EDGE MIDDLEWARE A/B TESTING WITH EDGE CONFIG
   // ---------------------------------------------------------
 
-  // const url = req.nextUrl;
+  const url = req.nextUrl;
 
   try {
     // Fetch weights instantly from global edge memory
