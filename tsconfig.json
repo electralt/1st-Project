@@ -28,6 +28,6 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
-  ],
+, ".next/middleware.ts"  ],
   "exclude": ["node_modules"]
 }

@@ -1,0 +1,1 @@
+curl -o /dev/null -s -w "%{time_starttransfer} %{time_pretransfer}\n" https://1st-project-orpin.vercel.app/ | awk '{printf "TTFB: %.0f ms\n", ($1 - $2) * 1000}'
